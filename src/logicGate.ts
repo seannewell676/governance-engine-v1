@@ -1,0 +1,1 @@
+export interface IConstraint { id: string; validate: (input: any) => boolean; } export class LogicGate { private constraints: IConstraint[] = []; public registerConstraint(c: IConstraint): void { this.constraints.push(c); } public enforce(data: any): boolean { return this.constraints.every(c => c.validate(data)); } }

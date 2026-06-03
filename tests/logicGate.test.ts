@@ -1,0 +1,1 @@
+import { LogicGate } from "../src/logicGate"; describe("LogicGate", () => { it("should register and enforce constraints", () => { const gate = new LogicGate(); gate.registerConstraint({ id: "test", validate: (data: any) => data.value > 0 }); expect(gate.enforce({ value: 10 })).toBe(true); expect(gate.enforce({ value: -1 })).toBe(false); }); });
